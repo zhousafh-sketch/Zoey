@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="{58B871AD-E9D5-44B8-AC3E-2A3859D880FA}" Name="星屿飞行社 V9.0" Language="2052" Codepage="936"
+           Version="9.0.0" Manufacturer="星屿飞行社" UpgradeCode="{437A008B-913D-4713-B26F-556BA5020FB9}">
+    <Package InstallerVersion="500" InstallScope="perUser" InstallPrivileges="limited" Compressed="yes" SummaryCodepage="936"
+             Description="星屿飞行社 V9.0 桌面版安装程序" Comments="仅供家庭游戏体验，限 64 位 Windows 10 或 11。"/>
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high"/>
+    <MajorUpgrade DowngradeErrorMessage="已经安装了更高版本。"/>
+    <Icon Id="Sky.ico" SourceFile="..\v90-desktop\sky.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="Sky.ico"/>
+    <Property Id="ARPCOMMENTS" Value="本地家庭视觉游戏。卸载时保留当前用户的本机档案。"/>
+    <Property Id="NETFRAMEWORKRELEASE">
+      <RegistrySearch Id="CheckDotNet" Root="HKLM" Key="SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" Name="Release" Type="raw" Win64="yes"/>
+    </Property>
+    <Property Id="WINDOWSBUILDNUMBER">
+      <RegistrySearch Id="CheckBuild" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Name="CurrentBuildNumber" Type="raw" Win64="yes"/>
+    </Property>
+    <Condition Message="本程序需要 64 位 Windows 10 或 Windows 11。"><![CDATA[Installed OR (VersionNT64 AND WINDOWSBUILDNUMBER >= 10240)]]></Condition>
+    <Condition Message="请先安装微软 .NET Framework 4.8 或更高版本，再重新运行安装程序。"><![CDATA[Installed OR (NETFRAMEWORKRELEASE AND NETFRAMEWORKRELEASE >= "#528040")]]></Condition>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        
+          <Directory Id="INSTALLFOLDER" Name="SkyIsles9App">
+            <Component Id="DesktopApp" Guid="{B2561C15-0DC1-4D15-8B97-84C8ED82487A}" Win64="yes">
+              <File Id="GameExe" Source="..\..\outputs\SkyIsles-v9-Desktop\星屿飞行社 V9.0 桌面版.exe" Name="SkyIsles.exe" />
+              <File Id="ReadMe" Source="给朋友的说明.txt" Name="使用说明.txt"/>
+              <RegistryValue Root="HKCU" Key="Software\SkyIsles\Desktop9\Setup" Name="Path" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+              <RemoveFolder Id="RemoveAppFolder" Directory="INSTALLFOLDER" On="uninstall"/>
+            </Component>
+          </Directory>
+      </Directory>
+      <Directory Id="DesktopFolder">
+        <Component Id="DesktopShortcut" Guid="{A8B15123-F58F-44E9-B500-9A5CB74B2F67}" Win64="yes">
+          <Shortcut Id="SkyDesktopIcon" Name="星屿飞行社" Target="[INSTALLFOLDER]SkyIsles.exe" WorkingDirectory="INSTALLFOLDER" Icon="Sky.ico" Description="星屿飞行社 V9.0 桌面版"/>
+          <RegistryValue Root="HKCU" Key="Software\SkyIsles\Desktop9\Setup" Name="Shortcut" Type="integer" Value="1" KeyPath="yes"/>
+        </Component>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="SkyMenu" Name="星屿飞行社">
+          <Component Id="MenuEntries" Guid="{56D2F61A-9F37-4A2C-87BA-BF53454FF799}" Win64="yes">
+            <Shortcut Id="SkyMenuIcon" Name="星屿飞行社" Target="[INSTALLFOLDER]SkyIsles.exe" WorkingDirectory="INSTALLFOLDER" Icon="Sky.ico"/>
+            <Shortcut Id="SkyMenuReadme" Name="使用说明" Target="[INSTALLFOLDER]使用说明.txt" WorkingDirectory="INSTALLFOLDER"/>
+            <RemoveFolder Id="RemoveMenuFolder" Directory="SkyMenu" On="uninstall"/>
+            <RegistryValue Root="HKCU" Key="Software\SkyIsles\Desktop9\Setup" Name="Menu" Type="integer" Value="1" KeyPath="yes"/>
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="StarIsland" Title="星屿飞行社" Level="1" Absent="disallow">
+      <ComponentRef Id="DesktopApp"/><ComponentRef Id="DesktopShortcut"/><ComponentRef Id="MenuEntries"/>
+    </Feature>
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER"/>
+    <UIRef Id="WixUI_InstallDir"/>
+    <UI>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="10">NOT Installed</Publish>
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="10">NOT Installed</Publish>
+    </UI>
+    <WixVariable Id="WixUIDialogBmp" Value="dialog.bmp"/>
+    <WixVariable Id="WixUIBannerBmp" Value="banner.bmp"/>
+  </Product>
+</Wix>
+
