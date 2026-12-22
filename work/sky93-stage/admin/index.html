@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>星屿飞行社 · 邀请工作台</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/qrcode.js" defer></script>
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" class="svg-bank" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12h1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><path d="M10 16a7 7 0 1 1 5-5l-2 2v3h-3v3H7v2H3v-4l6-6" transform="translate(0 -1)"/><circle cx="16" cy="8" r="1"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M4 6l8-4 8 4v5q0 6-8 11-8-5-8-11ZM9 12l2 2 4-5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M9 15l6-6m-3-3 1-1a5 5 0 0 1 7 7l-3 3m-5 3-1 1a5 5 0 0 1-7-7l3-3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4ZM15 6v2m0 3v2m0 3v2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  </svg>
+  <header>
+    <div class="frame bar">
+      <div class="brand"><img src="/icon.svg" width="36" height="36" alt=""><div>星屿飞行社<small>SKY ISLES</small></div></div>
+      <span class="badge">工作台 · 9.3</span>
+      <div id="tools" hidden>
+        <button id="refresh" class="plain" aria-label="刷新数据"><svg><use href="#i-refresh"/></svg><span>刷新</span></button>
+        <button id="logout" class="plain">退出管理</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <p class="frame" id="loading" role="status">正在连接本机管理服务…</p>
+    <section id="login" hidden>
+      <div class="cover" aria-hidden="true">
+        <svg viewBox="0 0 390 345">
+          <circle cx="192" cy="170" r="132" fill="#4383d9"/><circle cx="287" cy="102" r="34" fill="#ffdf87"/>
+          <g fill="#c1edff"><path d="M50 134h89a10 10 0 0 0-14-15 17 17 0 0 0-32-7 24 24 0 0 0-30 10q-18-5-13 12Z"/><path d="M272 177h90q-1-14-21-15a16 16 0 0 0-30-9 19 19 0 0 0-24 12q-17 0-15 12Z"/></g>
+          <path fill="#124490" d="m64 238 25 22 18 5 24 42 19-16 42 38 30-27 30-18 17-28 39-22Z"/>
+          <path fill="#197e9a" d="m100 252 31 55 4-45 15 29 33 26-12-57 53 38 27-27 39-21 14-23Z"/>
+          <ellipse cx="185" cy="228" rx="126" ry="40" fill="#168579"/><ellipse cx="185" cy="220" rx="126" ry="38" fill="#89e1b9"/>
+          <path d="m134 221 22-98h57l20 98q-50 13-99 0Z" fill="#fff8ee"/><path d="M141 193l6-27h74l6 27Z" fill="#f47f61"/>
+          <rect x="154" y="93" width="60" height="34" rx="4" fill="#f9d661" stroke="#193d69" stroke-width="6"/>
+          <path d="M184 92v33m-50 5h100M184 83V58" stroke="#183e70" stroke-width="8" stroke-linecap="round"/>
+          <path d="M140 92h88l-44-30Z" fill="#ff9064"/><path d="M175 225v-12a9 9 0 0 1 18 0v12Z" fill="#204875"/>
+          <g fill="#168673"><path d="M83 219h49l-24-57Z"/><path d="M241 218h43l-21-70Z"/><path d="M217 229h53l-27-44Z"/></g>
+          <path d="M94 246c-101-34 85-102 212-69 101 27 9 98-97 100" fill="none" stroke="#fff" stroke-dasharray="5 8" stroke-width="2.5"/>
+          <path d="m142 261 64 16-53 32 6-24Z" fill="white"/><path d="m159 285 47-8-49 19Z" fill="#a7d7fa"/>
+          <path fill="#fff9c9" d="m103 54 4 11 10 4-10 4-4 11-4-11-10-4 10-4Zm218 193 4 10 9 4-9 3-4 10-4-10-9-3 9-4Z"/>
+        </svg>
+      </div>
+      <form id="loginForm" class="stack">
+        <span class="eyebrow"><svg><use href="#i-shield"/></svg>仅限本机管理员</span>
+        <h1>邀请工作台</h1>
+        <p>登录后可以一键生成家庭邀请码，在本机预演首次兑换和 24 小时体验。</p>
+        <label for="adminKey">本机管理口令</label>
+        <input id="adminKey" type="password" autocomplete="off" required maxlength="200" placeholder="粘贴管理口令">
+        <small>请在本机「星屿邀请工作台」点击「复制口令并打开管理台」，粘贴口令后登录。请勿把管理口令发给朋友。</small>
+        <p id="loginError" class="error" role="alert"></p>
+        <button class="primary" type="submit">登录管理台</button>
+      </form>
+    </section>
+    <section class="frame stack" id="dashboard" hidden>
+      <div class="headline">
+        <div class="intro"><div class="eyebrow">星屿飞行社 · 家庭内测</div><h1>家庭邀请</h1><p class="planHint">一键生成一个家庭码，含 42 项游戏，不含导出。首次兑换后可连续体验 24 小时。</p></div>
+        <div class="row inviteActions">
+          <button id="quickIssue" class="primary"><svg><use href="#i-add"/></svg><span>一键邀请 1 家</span></button>
+          <button id="issue">自选 / 批量</button>
+        </div>
+      </div>
+      <section id="endpoint" aria-labelledby="shareTitle">
+        <div id="qrBox" hidden>
+          <canvas id="entryQR" role="img" aria-label="家庭入口二维码，不含邀请码"></canvas>
+          <span>扫码打开家庭入口</span>
+        </div>
+        <div class="shareMain">
+          <div class="row">
+            <h2 id="shareTitle">家庭入口</h2>
+            <span id="originStatus" role="status" class="chip"></span>
+          </div>
+          <strong id="localOnly">暂无可分享的公网地址，仅供本机预演。</strong>
+          <p id="originText" aria-live="polite"></p>
+          <a id="familyPage" rel="noopener noreferrer" target="_blank" hidden></a>
+          <div class="row shareActions">
+            <button id="startShare" class="primary" aria-describedby="retryCountdown"><svg><use href="#i-link"/></svg><span>开启临时分享</span></button>
+            <span id="retryCountdown" class="countdown" role="timer" hidden></span>
+            <button id="copyUrl" class="primary" hidden><svg><use href="#i-copy"/></svg>复制网址</button>
+            <button id="saveQR" hidden><svg><use href="#i-download"/></svg>保存二维码</button>
+            <button id="stopShare" class="plain danger" hidden>停止分享</button>
+          </div>
+          <small id="shareHint">分享期间请保持电脑开机、联网且不休眠。退出管理仍会继续分享，关闭工作台会停止分享。停止后家庭无法继续联网，体验期限不会暂停。网址变更后，已领取的家庭需换码，原记录无法迁移。</small>
+          <div class="row previewRow">
+            <a class="action" id="localPreview" href="http://127.0.0.1:17856/" target="_blank" rel="noopener noreferrer">本机预演 ↗</a>
+            <small>仅限本机，请勿转发。预演会实际兑换邀请码，请单独生成一个测试码。</small>
+          </div>
+        </div>
+      </section>
+      <div id="stats"></div>
+      <article>
+        <div class="toolbar">
+          <nav aria-label="管理视图">
+            <button data-view="list" aria-pressed="true">邀请记录</button>
+            <button data-view="feedback" aria-pressed="false">家庭反馈</button>
+          </nav>
+          <small id="lastUpdate"></small>
+        </div>
+        <div id="list" class="stack">
+          <div class="row filters">
+            <label class="search"><svg><use href="#i-search"/></svg><input type="search" id="query" placeholder="搜索批次或编号" aria-label="搜索批次或编号"></label>
+            <select id="status" aria-label="筛选状态">
+              <option value="all">全部状态</option><option value="unused">待领取</option>
+              <option value="active">体验中</option><option value="expired">已到期</option><option value="standard">标准版</option><option value="revoked">已撤销</option>
+            </select>
+            <small id="count"></small>
+          </div>
+          <div id="records"></div>
+          <div class="row pager" id="pager"><button id="previous">上一页</button><span id="pageInfo"></span><button id="next">下一页</button></div>
+        </div>
+        <div id="feedback" hidden></div>
+      </article>
+      <p id="notice" class="error" role="alert"></p>
+      <footer>仅供受邀家庭短期内测。管理台和口令仅限本机使用。儿童游戏记录保存在家庭浏览器中。</footer>
+    </section>
+  </main>
+  <dialog id="dialog" aria-labelledby="title">
+    <div class="dialogHeader">
+      <h2 id="title"></h2>
+      <button id="close" class="plain" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <form id="actionForm">
+      <div id="body" class="stack"></div>
+      <div class="dialogFooter">
+        <p id="dialogError" class="error" role="alert"></p>
+        <button type="button" id="cancel">取消</button>
+        <button type="submit" class="primary" id="confirm">确定</button>
+      </div>
+    </form>
+    <div class="toast" id="dialogToast" role="status" hidden></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <noscript>请启用 JavaScript 后使用本机管理台。</noscript>
+</body>
+</html>
+
