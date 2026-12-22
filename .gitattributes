@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# V9.0 desktop packaging validates the original HTML byte for byte.
+outputs/SkyIsles-v9/SkyIsles-v9.html -text
+*.ico binary
+*.pdf binary
+*.ps1 text eol=crlf
