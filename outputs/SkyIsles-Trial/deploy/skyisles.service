@@ -1,0 +1,25 @@
+[Unit]
+Description=Sky Isles family pilot
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=skyisles-trial
+StateDirectoryMode=0700
+WorkingDirectory=/opt/skyisles
+Environment=HOST=127.0.0.1
+Environment=PORT=17846
+Environment=ADMIN_PORT=17847
+Environment=DATA_DIR=/var/lib/skyisles-trial
+EnvironmentFile=/etc/skyisles/skyisles.env
+ExecStart=/usr/bin/node /opt/skyisles/server.mjs
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+Restart=on-failure
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
