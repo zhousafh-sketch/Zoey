@@ -1,0 +1,72 @@
+import fs from 'node:fs'
+import {createRequire} from 'node:module'
+import {randomInt} from 'node:crypto'
+const {chromium}=createRequire(import.meta.url)('playwright')
+const app=fs.readFileSync('view.txt','utf8')
+const b=await chromium.launch({channel:'msedge',headless:true})
+const c=await b.newContext({viewport:{width:1200,height:900},deviceScaleFactor:1.6})
+await c.route('**/*',r=>r.request().url()==='https://skyisles-v9.invalid/'?r.fulfill({contentType:'text/html;charset=UTF-8',body:app}):r.abort())
+const p=await c.newPage()
+const pin=String(randomInt(1000,10000))
+p.on('pageerror',e=>console.log(e.message))
+p.setDefaultTimeout(5200)
+const shot=async(name,sel)=>{
+  await p.waitForTimeout(220)
+  const opts={path:'shots/'+name+'.png',animations:'disabled'}
+  if(sel)await p.locator(sel).first().screenshot(opts)
+  else await p.screenshot(opts)
+}
+const act=async key=>p.locator('[data-do="'+key+'"]').first().click()
+const modal=n=>shot(n,'#overlay .modal')
+const panel=(n,t)=>shot(n,'.panel:has(h3:text-is("'+t+'"))')
+const auth=async()=>{await p.fill('#secret',pin);await p.click('#verify');await p.waitForTimeout(350)}
+const top=async n=>{await p.evaluate(()=>window.scrollTo(0,0));await shot(n)}
+try{
+ await p.goto('https://skyisles-v9.invalid/')
+ await shot('tour')
+ await p.click('[data-perform="app"]')
+ await p.waitForSelector('[data-do="setup"]')
+ await shot('intro','.hero.intro')
+ await act('setup')
+ await modal('guardian')
+ await p.check('#guardian');await act('enrol');await modal('pin')
+ await p.fill('#repeat',pin);await auth()
+ await p.fill('#nick','小星');await p.selectOption('#age','1');await modal('profile')
+ await act('commit:0')
+ await p.waitForSelector('.daily');await top('home')
+ await act('go:1');await top('explorer')
+ await act('hub:classic');await act('shelf9:all');await top('list')
+ await act('entry:17');await modal('forest')
+ await p.setViewportSize({width:990,height:600})
+ await p.click('#eyeStart');await p.waitForSelector('#arena svg.art9')
+ await p.waitForTimeout(700);await shot('playing')
+ await p.keyboard.press('Escape');await modal('pause');await act('resume')
+ for(let i=0;i<4;i++){
+   await p.waitForTimeout(1350)
+   await p.locator('[data-play9="'+(i%2)+'"]').click()
+   await p.waitForTimeout(500)
+   await p.click('[data-play9="next"]')
+ }
+ await p.getByText('关卡完成',{exact:true}).waitFor()
+ await p.setViewportSize({width:1200,height:870})
+ console.log(await p.innerText('#overlay'))
+ await modal('done')
+ await p.click('#overlay [data-do="go:0"]')
+ await act('go:3');await auth()
+ await top('report')
+ await panel('weekly','近七天活动')
+ await act('go:4');await top('parent')
+ await panel('agenda','今日任务与年龄世界')
+ await panel('comfort','舒适与休息')
+ await panel('data','本机数据')
+ await act('familyview');await modal('edition')
+ await act('back')
+ await act('choosemode');await modal('mode')
+ await p.check('#rx');await p.check('#recordOK');await act('onmode')
+ await act('cal');await modal('cal')
+ await act('back')
+ await act('go:1');await act('hub:studio');await top('studio')
+ console.log((await p.innerText('main')).slice(0,350))
+ await act('go:0');await panel('cover','右眼遮盖计时')
+}catch(e){console.log(String(e).slice(0,270));console.log((await p.innerText('body')).slice(0,330))}
+finally{await b.close()}
