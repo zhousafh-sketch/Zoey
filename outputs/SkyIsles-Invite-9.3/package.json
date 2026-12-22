@@ -1,0 +1,13 @@
+{
+  "name": "sky-isles-family-pilot",
+  "version": "9.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node local.mjs",
+    "test": "node --test tests/server.test.mjs tests/origin.test.mjs tests/share.test.mjs"
+  }
+}
